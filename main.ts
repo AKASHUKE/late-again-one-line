@@ -1,0 +1,12 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const line = "I'm late because my bus, my alarm, and my left shoe formed a union and negotiated a later start without inviting me.";
+
+if (line.length > 160) throw new Error("line too long: " + line.length);
+if (line.includes("\n")) throw new Error("must be one line");
+const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(out, { recursive: true });
+writeFileSync(join(out, "entry.txt"), line + "\n");
+console.log(line);
+console.log(`(${line.length} chars, ${line.trim().split(/\s+/).length} words)`);
